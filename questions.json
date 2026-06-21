@@ -1,0 +1,17 @@
+[
+  { "q": "What does HTTP stand for?", "choices": ["HyperText Transfer Protocol", "High Transfer Text Process", "Host Transmission Protocol", "HyperText Transmission Process"], "correct": 0 },
+  { "q": "Which planet is known as the Red Planet?", "choices": ["Venus", "Mars", "Jupiter", "Saturn"], "correct": 1 },
+  { "q": "In JavaScript, what does '===' check that '==' doesn't?", "choices": ["Nothing, they're identical", "Type and value", "Only value", "Only type"], "correct": 1 },
+  { "q": "What is the time complexity of binary search?", "choices": ["O(n)", "O(n^2)", "O(log n)", "O(1)"], "correct": 2 },
+  { "q": "Which gas do plants primarily absorb for photosynthesis?", "choices": ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], "correct": 2 },
+  { "q": "Who wrote 'Romeo and Juliet'?", "choices": ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"], "correct": 1 },
+  { "q": "What does 'CSS' stand for?", "choices": ["Cascading Style Sheets", "Computer Style System", "Creative Style Syntax", "Coded Style Script"], "correct": 0 },
+  { "q": "Which data structure uses FIFO (First In, First Out)?", "choices": ["Stack", "Queue", "Tree", "Graph"], "correct": 1 },
+  { "q": "What is the largest ocean on Earth?", "choices": ["Atlantic", "Indian", "Arctic", "Pacific"], "correct": 3 },
+  { "q": "In Valkey/Redis, which data type is best for a live leaderboard?", "choices": ["String", "List", "Sorted Set", "Hash"], "correct": 2 },
+  { "q": "What year did the first iPhone launch?", "choices": ["2005", "2007", "2009", "2011"], "correct": 1 },
+  { "q": "Which element has the chemical symbol 'Fe'?", "choices": ["Fluorine", "Iron", "Francium", "Lead"], "correct": 1 },
+  { "q": "What does 'API' stand for?", "choices": ["Application Programming Interface", "Automated Process Integration", "Applied Protocol Index", "Application Process Interface"], "correct": 0 },
+  { "q": "Which continent is the Sahara Desert located on?", "choices": ["Asia", "South America", "Africa", "Australia"], "correct": 2 },
+  { "q": "What does 'pub/sub' stand for in messaging systems?", "choices": ["Public/Subnet", "Publish/Subscribe", "Publish/Submit", "Public/Subscribe"], "correct": 1 }
+]

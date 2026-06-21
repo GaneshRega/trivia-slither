@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TriviaSlither — Quiz Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOBBY -->
+  <section id="lobby-screen" class="screen">
+    <div class="lobby-grid-bg" aria-hidden="true"></div>
+    <div class="lobby-panel">
+      <p class="eyebrow">LIVE ARENA · TRIVIA BROADCAST</p>
+      <h1 class="title">TRIVIA<span class="title-accent">SLITHER</span></h1>
+      <p class="subtitle">Grow by eating light. Survive other players. When the broadcast interrupts, answer fast — get it right and surge ahead, get it wrong and shrink.</p>
+
+      <form id="join-form" autocomplete="off">
+        <label class="field-label" for="name-input">Callsign</label>
+        <input id="name-input" maxlength="16" placeholder="e.g. Nova" required />
+
+        <label class="field-label" for="room-input">Arena code</label>
+        <input id="room-input" maxlength="24" placeholder="arena-1" value="arena-1" required />
+
+        <button type="submit" class="cta-btn">Enter Arena</button>
+        <p id="join-error" class="join-error" hidden></p>
+      </form>
+
+      <ul class="legend">
+        <li><span class="legend-dot" style="background:#4DE8C7"></span> Move your mouse to steer</li>
+        <li><span class="legend-dot" style="background:#FFD166"></span> Correct answer = growth + speed surge</li>
+        <li><span class="legend-dot" style="background:#FF5470"></span> Wrong / no answer = shrink + slow</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game-screen" class="screen" hidden>
+    <canvas id="arena"></canvas>
+    <div id="scanline-overlay" aria-hidden="true"></div>
+
+    <header id="hud-top">
+      <div class="hud-room">
+        <span class="hud-room-label">ARENA</span>
+        <span id="hud-room-name">—</span>
+      </div>
+      <div id="quiz-ticker" class="quiz-ticker">Next broadcast in <span id="ticker-seconds">--</span>s</div>
+      <div id="server-badge" class="server-badge">server: —</div>
+    </header>
+
+    <aside id="leaderboard-rail">
+      <h2>Leaderboard</h2>
+      <ol id="leaderboard-list"></ol>
+    </aside>
+
+    <div id="player-chip">
+      <span id="chip-name">—</span>
+      <span class="chip-stat">SCORE <strong id="chip-score">0</strong></span>
+      <span class="chip-stat">LENGTH <strong id="chip-length">0</strong></span>
+    </div>
+
+    <div id="death-banner" hidden>You were eliminated — respawning…</div>
+
+    <!-- QUIZ BROADCAST INTERRUPT -->
+    <div id="quiz-overlay" hidden>
+      <div class="quiz-card">
+        <div class="quiz-card-head">
+          <span class="quiz-card-label">⚠ BROADCAST INTERRUPT</span>
+          <div class="quiz-timer-ring">
+            <svg viewBox="0 0 60 60">
+              <circle class="ring-track" cx="30" cy="30" r="26" />
+              <circle id="ring-progress" class="ring-progress" cx="30" cy="30" r="26" />
+            </svg>
+            <span id="ring-seconds">10</span>
+          </div>
+        </div>
+        <p id="quiz-question" class="quiz-question">Loading question…</p>
+        <div id="quiz-choices" class="quiz-choices"></div>
+        <p id="quiz-feedback" class="quiz-feedback" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
